@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Document</title>
+</head>
+<body>
+
+    <center>
+    <h1>Joke</h1>
+    </center>
+
+    <ul id="text"></ul>
+
+    <script>
+
+     fetch ("https://official-joke-api.appspot.com/random_joke")
+     .then(response=>response.json())
+     .then(data=>{
+
+     console.log(data);
+    
+     let list = document.getElementById("text");
+
+     let li1= document.createElement("li");
+     li1.innerHTML=data.setup;
+
+     let li2 = document.createElement("li");
+     li2.innerHTML = data.punchline;
+
+     list.appendChild(li1);
+     list.appendChild(li2);
+
+    })
+
+    .catch((err)=>{
+        console.error("Error:",err);
+    });
+
+     
+    </script>
+
+</body>
+</html>
+
+<style>
+
+    h1{
+        color: red;
+        background-color: lightgrey;
+        text-align: center;
+        width: 100px;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    ul{
+        background-color: lightgrey;
+    }
+
+</style>
